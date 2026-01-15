@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Dan and Dav College - Portal</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{
+      --royal:#0b3d91;
+      --sky:#7ec8ff;
+      --white:#ffffff;
+      --silver:#cfcfcf;
+      --text:#1a1a1a;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:"Segoe UI",Roboto,Arial,sans-serif;
+      background:linear-gradient(180deg,#f8fbff 0%,#ffffff 100%);
+      color:var(--text);
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+    }
+    header{
+      background:var(--royal);
+      color:var(--white);
+      text-align:center;
+      padding:30px 16px;
+    }
+    header img{height:150px;margin-bottom:10px;}
+    header h1{font-size:32px;margin:10px 0;}
+    header p{opacity:0.95;font-size:18px;}
+    main{
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      max-width:1000px;
+      margin:0 auto;
+      width:100%;
+    }
+    .options{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+      width:100%;
+      margin-top:40px;
+    }
+    .option-card{
+      background:var(--white);
+      border-radius:12px;
+      padding:30px;
+      text-align:center;
+      box-shadow:0 8px 24px rgba(12,40,90,0.1);
+      border:1px solid var(--silver);
+      transition:transform 0.3s,box-shadow 0.3s;
+    }
+    .option-card:hover{
+      transform:translateY(-8px);
+      box-shadow:0 16px 32px rgba(12,40,90,0.15);
+    }
+    .option-card h2{
+      color:var(--royal);
+      margin-bottom:15px;
+      font-size:24px;
+    }
+    .btn{
+      display:inline-block;
+      background:var(--sky);
+      color:#01203a;
+      font-weight:700;
+      padding:14px 28px;
+      border-radius:8px;
+      text-decoration:none;
+      margin-top:20px;
+      font-size:18px;
+      transition:background 0.3s;
+    }
+    .btn:hover{background:#5eb8ff;}
+    footer{
+      background:var(--royal);
+      color:var(--white);
+      text-align:center;
+      padding:16px;
+      font-size:14px;
+    }
+    @media(max-width:600px){
+      header h1{font-size:28px;}
+      .options{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="https://i.imgur.com/kMYKSqw.png" alt="Dan and Dav College Logo">
+    <h1>Dan and Dav College</h1>
+    <p>Empowering minds — learning for life</p>
+  </header>
+
+  <main>
+    <h2 style="color:var(--royal);font-size:28px;margin-bottom:20px;">Welcome to the Portal</h2>
+    <p style="text-align:center;max-width:600px;margin-bottom:40px;color:var(--muted);">
+      Select your role to access your personalized dashboard
+    </p>
+
+    <div class="options">
+      <div class="option-card">
+        <h2>Student Login</h2>
+        <p>View your results, grades, attendance, and school statistics</p>
+        <a href="student-dashboard.html" class="btn">Enter Student Portal</a>
+      </div>
+
+      <div class="option-card">
+        <h2>Teacher Login</h2>
+        <p>Manage your class, upload results, and track student performance</p>
+        <a href="teacher-dashboard.html" class="btn">Enter Teacher Portal</a>
+      </div>
+
+      <div class="option-card">
+        <h2>Admin Login</h2>
+        <p>Manage teachers, students, and school data</p>
+        <a href="admin-dashboard.html" class="btn">Enter Admin Portal</a>
+      </div>
+    </div>
+      <p><marquee>Welcome to Dan and Dav College — where your future begins.</marquee></p>
+  </main>
+  
+
+  <footer>
+    &copy; 2026 Dan and Dav College — All rights reserved
+  </footer>
+</body>
+</html>

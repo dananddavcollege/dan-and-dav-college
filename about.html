@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Dan and Dav College - About</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{
+      --royal:#0b3d91;      /* strong header/footer */
+      --sky:#7ec8ff;       /* accent / buttons */
+      --white:#ffffff;
+      --silver:#cfcfcf;    /* subtle borders */
+      --text:#1a1a1a;
+      --muted:#555;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+      line-height:1.6;
+    }
+    header{
+      background:var(--royal);
+      color:var(--white);
+      padding:28px 16px;
+      text-align:center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    header img {height: 150px; margin-right: 10px;}
+    header h1{margin:0;font-size:28px;letter-spacing:0.6px;}
+    header p{margin:6px 0 0;opacity:0.95}
+    nav{
+      background:var(--white);
+      border-bottom:2px solid var(--silver);
+      display:flex;
+      justify-content:center;
+      gap:18px;
+      padding:12px 8px;
+      position:sticky;
+      top:0;
+      z-index:100;
+    }
+    nav a{
+      color:var(--royal);
+      text-decoration:none;
+      font-weight:700;
+      padding:6px 10px;
+      border-radius:6px;
+    }
+    nav a.active, nav a:hover{
+      background:var(--sky);
+      color:#01203a;
+    }
+    main{max-width:1000px;margin:28px auto;padding:0 16px;}
+    .hero{
+      background:var(--white);
+      border-radius:10px;
+      padding:20px;
+      box-shadow:0 6px 18px rgba(12,40,90,0.06);
+      border:1px solid var(--silver);
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:1fr 320px;
+      gap:18px;
+      margin-top:18px;
+    }
+    .card{background:var(--white);padding:16px;border-radius:8px;border:1px solid var(--silver);}
+    .btn{
+      display:inline-block;
+      background:var(--sky);
+      color: #01203a;
+      padding:10px 14px;
+      border-radius:8px;
+      text-decoration:none;
+      font-weight:700;
+    }
+    footer{
+      margin-top:28px;
+      background:var(--royal);
+      color:var(--white);
+      text-align:center;
+      padding:16px;
+      font-size:14px;
+    }
+    @media(max-width:880px){
+      .grid{grid-template-columns:1fr; }
+      nav{flex-wrap:wrap;gap:10px;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="https://i.imgur.com/kMYKSqw.png" alt="Dan and Dav College Logo">
+    <div>
+      <h1>Dan and Dav College</h1>
+      <p><marquee>Empowering minds — learning for life</marquee></p>
+    </div>
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html" class="active">About</a>
+    <a href="courses.html">Courses</a>
+    <a href="admission.html">Admission</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="portal.html">Portal</a>
+  </nav>
+
+  <main>
+    <section class="hero card">
+      <h2 style="margin-top:0;color:var(--royal)">About Dan and Dav College</h2>
+
+      <h3>1. Our Legacy</h3>
+      <p>Dan and Dav College stands as a beacon of academic excellence, moral integrity, and holistic development. Since its establishment, the college has upheld a tradition of nurturing inquisitive minds and building confident, capable individuals ready to contribute meaningfully to society.</p>
+
+      <h3>2. Vision and Mission</h3>
+      <p>Our vision is to provide accessible, high-quality education that empowers students from all backgrounds.</p>
+      <p>Our mission is to nurture responsible citizens through academic excellence, ethical values, and holistic development, preparing students not just for exams but for life.</p>
+
+      <h3>3. Academic Excellence</h3>
+      <p>We offer diverse programs in Science, Commerce, Arts, and Computer Science, combining national curriculum standards with a strong focus on real-world application and interdisciplinary learning. Our classrooms promote dialogue, creativity, and critical thinking.</p>
+
+      <h3>4. Faculty</h3>
+      <p>Our highly qualified faculty are mentors, researchers, and passionate educators. They bring both academic depth and real-world experience, ensuring students receive the guidance and support needed to thrive.</p>
+
+      <h3>5. Infrastructure and Facilities</h3>
+      <p>Dan and Dav College boasts:</p>
+      <ul>
+        <li>Modern classrooms and smart boards</li>
+        <li>Fully equipped science and computer labs</li>
+        <li>High-speed internet and digital learning tools</li>
+        <li>A well-stocked library</li>
+        <li>Safe, clean, and inspiring campus spaces</li>
+      </ul>
+
+      <h3>6. Student Life</h3>
+      <p>Education at Dan and Dav extends beyond academics. Our students participate in:</p>
+      <ul>
+        <li>Cultural fests and inter-college events</li>
+        <li>Sports tournaments</li>
+        <li>Debates, drama, music, and arts</li>
+        <li>Clubs and societies that develop leadership and teamwork</li>
+      </ul>
+
+      <h3>7. Social Responsibility</h3>
+      <p>We encourage community engagement through:</p>
+      <ul>
+        <li>NSS (National Service Scheme)</li>
+        <li>Cleanliness and environmental campaigns</li>
+        <li>Volunteering and awareness drives</li>
+      </ul>
+      <p>This builds compassion, empathy, and a spirit of service in our students.</p>
+
+      <h3>8. Career Guidance and Placement</h3>
+      <p>Our Career Cell supports students with:</p>
+      <ul>
+        <li>Placement drives</li>
+        <li>Aptitude training</li>
+        <li>Interview prep & resume writing</li>
+        <li>Counseling and mentorship</li>
+      </ul>
+      <p>Strong industry links and alumni networks open up excellent career paths.</p>
+
+      <h3>9. Inclusive Admissions</h3>
+      <p>We welcome students from all backgrounds. Our admission process is merit-based and transparent. For those needing academic or emotional support, we provide:</p>
+      <ul>
+        <li>Mentorship programs</li>
+        <li>Remedial classes</li>
+        <li>Counseling services</li>
+      </ul>
+
+      <h3>10. Leadership and Governance</h3>
+      <p>Our leadership believes in transparency, innovation, and putting students first. Regular feedback and reviews ensure that the college stays dynamic, inclusive, and future-ready.</p>
+
+      <h3>11. Our Alumni</h3>
+      <p>Our graduates have gone on to excel in:</p>
+      <ul>
+        <li>Education</li>
+        <li>Public service</li>
+        <li>Business and entrepreneurship</li>
+        <li>IT and emerging industries</li>
+      </ul>
+      <p>They remain connected through a strong alumni network and often return to inspire our current students.</p>
+
+      <h3>12. Looking Ahead</h3>
+      <p>Dan and Dav College is committed to becoming a model institution of higher learning. We strive to:</p>
+      <ul>
+        <li>Innovate constantly</li>
+        <li>Expand our academic offerings</li>
+        <li>Build global partnerships</li>
+        <li>Shape not just educated, but empowered individuals</li>
+      </ul>
+
+      <p><marquee>Welcome to Dan and Dav College — where your future begins.</marquee></p>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 Dan and Dav College — All rights reserved
+  </footer>
+
+  <script>
+    // mark active nav link by path
+    (function(){
+      const links = document.querySelectorAll('nav a');
+      links.forEach(a=>{
+        if(a.getAttribute('href') === location.pathname.split("/").pop() || (location.pathname.endsWith('/') && a.getAttribute('href')==='index.html')){
+          a.classList.add('active');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

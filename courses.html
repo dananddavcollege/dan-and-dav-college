@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Dan and Dav College - Courses</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{
+      --royal:#0b3d91;      /* strong header/footer */
+      --sky:#7ec8ff;       /* accent / buttons */
+      --white:#ffffff;
+      --silver:#cfcfcf;    /* subtle borders */
+      --text:#1a1a1a;
+      --muted:#555;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+      line-height:1.6;
+    }
+    header{
+      background:var(--royal);
+      color:var(--white);
+      padding:28px 16px;
+      text-align:center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    header img {height: 150px; margin-right: 10px;}
+    header h1{margin:0;font-size:28px;letter-spacing:0.6px;}
+    header p{margin:6px 0 0;opacity:0.95}
+    nav{
+      background:var(--white);
+      border-bottom:2px solid var(--silver);
+      display:flex;
+      justify-content:center;
+      gap:18px;
+      padding:12px 8px;
+      position:sticky;
+      top:0;
+      z-index:100;
+    }
+    nav a{
+      color:var(--royal);
+      text-decoration:none;
+      font-weight:700;
+      padding:6px 10px;
+      border-radius:6px;
+    }
+    nav a.active, nav a:hover{
+      background:var(--sky);
+      color:#01203a;
+    }
+    main{max-width:1000px;margin:28px auto;padding:0 16px;}
+    .hero{
+      background:var(--white);
+      border-radius:10px;
+      padding:20px;
+      box-shadow:0 6px 18px rgba(12,40,90,0.06);
+      border:1px solid var(--silver);
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:1fr 320px;
+      gap:18px;
+      margin-top:18px;
+    }
+    .card{background:var(--white);padding:16px;border-radius:8px;border:1px solid var(--silver);}
+    .btn{
+      display:inline-block;
+      background:var(--sky);
+      color: #01203a;
+      padding:10px 14px;
+      border-radius:8px;
+      text-decoration:none;
+      font-weight:700;
+    }
+    footer{
+      margin-top:28px;
+      background:var(--royal);
+      color:var(--white);
+      text-align:center;
+      padding:16px;
+      font-size:14px;
+    }
+    @media(max-width:880px){
+      .grid{grid-template-columns:1fr; }
+      nav{flex-wrap:wrap;gap:10px;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="https://i.imgur.com/kMYKSqw.png" alt="Dan and Dav College Logo">
+    <div>
+      <h1>Dan and Dav College</h1>
+      <p><marquee>Empowering minds — learning for life</marquee></p>
+    </div>
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="courses.html" class="active">Courses</a>
+    <a href="admission.html">Admission</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="portal.html">Portal</a>
+  </nav>
+
+  <main>
+    <section class="hero card">
+      <h2 style="margin-top:0;color:var(--royal)">Courses at Dan and Dav College</h2>
+      <p style="margin-bottom:12px;color:var(--muted)">
+        Dan and Dav College offers a diverse range of courses designed to cater to the educational needs and career aspirations of students across different departments. Our curriculum is meticulously crafted to align with national educational standards, ensuring that students are well-prepared for external examinations and future endeavors. We provide programs in Science, Arts, and Commercial departments, each emphasizing a blend of theoretical knowledge, practical skills, and ethical values. This holistic approach helps students develop critical thinking, problem-solving abilities, and a strong foundation for higher education or professional careers. Our courses are taught by experienced faculty who use innovative teaching methods, including interactive sessions, laboratory work, and real-world applications, to make learning engaging and effective. Whether students are in junior or senior school, our courses are structured to build progressively, fostering continuous growth and adaptability in a rapidly changing world. With a focus on inclusivity, we offer support for diverse learning needs, ensuring every student can excel. Overall, our course offerings reflect our commitment to producing well-rounded individuals equipped to contribute positively to society.
+      </p>
+
+      <h3 style="color:var(--royal)">Science Department</h3>
+      <p style="margin-bottom:12px;">
+        The Science Department at Dan and Dav College is dedicated to cultivating a deep understanding of scientific principles and their applications in everyday life. Students engage in subjects such as Physics, Chemistry, Biology, and Mathematics, with hands-on experiments in our state-of-the-art laboratories. This department prepares students for careers in medicine, engineering, and research by emphasizing inquiry-based learning and critical analysis. Our curriculum includes advanced topics like environmental science and biotechnology, encouraging students to explore global challenges such as climate change and sustainable development. Faculty members guide students through projects and competitions, fostering innovation and teamwork. With a strong focus on exam preparation for WAEC and NECO, we ensure high success rates, while also promoting ethical scientific practices.
+      </p>
+
+      <h3 style="color:var(--royal)">Arts Department</h3>
+      <p style="margin-bottom:12px;">
+        In the Arts Department, Dan and Dav College nurtures creativity, cultural awareness, and expressive skills through subjects like Literature, History, Government, and Languages. Students delve into literary analysis, historical events, and societal structures, developing strong communication and analytical abilities. This department is ideal for those pursuing careers in law, journalism, education, or the humanities. We incorporate drama, music, and visual arts to enhance learning, allowing students to participate in performances and exhibitions. Our approach encourages critical thinking about social issues, fostering empathy and global perspectives. Preparation for external exams is rigorous, with mock tests and essay writing workshops to build confidence and proficiency.
+      </p>
+
+      <h3 style="color:var(--royal)">Commercial Department</h3>
+      <p style="margin-bottom:12px;">
+        The Commercial Department equips students with essential business and economic knowledge through courses in Accounting, Commerce, Economics, and Business Studies. At Dan and Dav College, we focus on practical skills like financial management, entrepreneurship, and market analysis, preparing students for roles in finance, management, and trade. Students learn to use tools for bookkeeping and economic forecasting, with real-world simulations and case studies. This department promotes ethical business practices and innovation, encouraging students to develop business plans and participate in economic debates. Our curriculum aligns with national standards, ensuring readiness for WAEC and NECO, while also building skills for immediate employment or further studies in business administration.
+      </p>
+      <p><marquee>Welcome to Dan and Dav College — where your future begins.</marquee></p>      
+    </section>
+          <p><marquee>Welcome to Dan and Dav College — where your future begins.</marquee></p>
+  </main>
+
+  <footer>
+    &copy; 2025 Dan and Dav College — All rights reserved
+  </footer>
+
+  <script>
+    // mark active nav link by path
+    (function(){
+      const links = document.querySelectorAll('nav a');
+      links.forEach(a=>{
+        if(a.getAttribute('href') === location.pathname.split("/").pop() || (location.pathname.endsWith('/') && a.getAttribute('href')==='index.html')){
+          a.classList.add('active');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

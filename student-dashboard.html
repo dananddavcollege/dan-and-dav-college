@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Dan and Dav College - Student Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --royal: #0b3d91;
+      --sky: #7ec8ff;
+      --white: #ffffff;
+      --silver: #cfcfcf;
+      --text: #1a1a1a;
+      --muted: #555;
+      --green: #28a745;
+      --yellow: #ffc107;
+      --red: #dc3545;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: var(--royal);
+      color: var(--white);
+      text-align: center;
+      padding: 25px 15px;
+    }
+    header img { height: 150px; margin-bottom: 8px; border-radius: 50%; }
+    header h1 { font-size: 26px; margin: 8px 0; }
+    header p { opacity: 0.95; font-size: 15px; }
+    nav {
+      background: var(--white);
+      border-bottom: 2px solid var(--silver);
+      padding: 10px;
+      text-align: center;
+    }
+    nav a {
+      color: var(--royal);
+      text-decoration: none;
+      font-weight: 700;
+      margin: 0 12px;
+      font-size: 14px;
+    }
+    main {
+      flex: 1;
+      max-width: 1000px;
+      margin: 20px auto;
+      padding: 0 15px;
+      width: 100%;
+    }
+    .card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      border: 1px solid var(--silver);
+    }
+    h2 { color: var(--royal); margin-bottom: 15px; font-size: 22px; }
+    form label { display: block; margin: 12px 0 5px; font-weight: 600; font-size: 15px; }
+    input, select { width: 100%; padding: 12px; border: 1px solid var(--silver); border-radius: 8px; font-size: 16px; }
+    .password-container { position: relative; }
+    .toggle-password {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: var(--royal);
+      font-size: 20px;
+    }
+    .btn {
+      background: var(--sky);
+      color: #01203a;
+      font-weight: 700;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      width: 100%;
+      font-size: 17px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    .btn:hover { background: #5eb8ff; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+    th, td { border: 1px solid var(--silver); padding: 10px; text-align: left; }
+    th { background: var(--sky); color: #01203a; }
+    .grade-a, .grade-b, .grade-c { color: var(--green); }
+    .grade-d { color: var(--yellow); }
+    .grade-e, .grade-f { color: var(--red); }
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 15px 0; }
+    .info-card { background: var(--white); padding: 15px; border-radius: 10px; border: 1px solid var(--silver); text-align: center; }
+    canvas { max-width: 100%; height: 280px; margin-top: 15px; }
+    .logout { display: inline-block; background: var(--red); color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 700; margin-top: 15px; }
+    .serial-display { font-size: 18px; margin: 12px 0; color: var(--royal); font-weight: bold; }
+    .hidden { display: none; }
+    footer { background: var(--royal); color: var(--white); text-align: center; padding: 15px; font-size: 14px; }
+    #debugInfo { margin-top: 15px; color: var(--red); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="https://i.imgur.com/kMYKSqw.png" alt="Dan and Dav College Logo">
+    <h1>Dan and Dav College</h1>
+    <p>Student Portal</p>
+  </header>
+
+  <nav>
+    <a href="portal.html">← Back to Portal</a>
+  </nav>
+
+  <main>
+    <div id="loginSection" class="card">
+      <h2>Student Login</h2>
+      <p>Enter your details exactly as registered</p>
+      <form id="studentLoginForm">
+        <label for="student_class">Class</label>
+        <select id="student_class" required>
+          <option value="">--Select--</option>
+          <option value="JSS1 Gold">JSS1 Gold</option>
+          <option value="JSS1 Diamond">JSS1 Diamond</option>
+          <option value="JSS2 Gold">JSS2 Gold</option>
+          <option value="JSS2 Diamond">JSS2 Diamond</option>
+          <option value="JSS3 Gold">JSS3 Gold</option>
+          <option value="JSS3 Diamond">JSS3 Diamond</option>
+          <option value="SS1">SS1</option>
+          <option value="SS2">SS2</option>
+          <option value="SS3">SS3</option>
+        </select>
+
+        <label for="student_name">Full Name</label>
+        <input type="text" id="student_name" required placeholder="Exact name (e.g., Tawa Test)">
+
+        <label for="student_gmail">Gmail</label>
+        <input type="email" id="student_gmail" required placeholder="e.g., tawa@test.com">
+
+        <label for="student_password">Password</label>
+        <div class="password-container">
+          <input type="password" id="student_password" required>
+          <span class="toggle-password">👀</span>
+        </div>
+
+        <label for="student_serial">Serial Number</label>
+        <input type="text" id="student_serial" required placeholder="e.g., J12345">
+
+        <button type="submit" class="btn">Login</button>
+      </form>
+
+      <div id="debugInfo"></div>
+    </div>
+
+    <div id="studentDashboard" class="hidden">
+      <div class="card">
+        <h2>Welcome back, <span id="studentName"></span>!</h2>
+        <p>Class: <strong><span id="studentClass"></span></strong></p>
+        <p class="serial-display">Your Serial Number: <span id="studentSerial"></span></p>
+        <a href="#" id="logoutBtn" class="logout">Logout</a>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Attendance</h3>
+          <p style="font-size:32px;color:var(--green);"><span id="attendance">95%</span></p>
+        </div>
+        <div class="info-card">
+          <h3>Fee Status</h3>
+          <p style="font-size:26px;color:var(--green);"><span id="feeStatus">Paid</span></p>
+        </div>
+        <div class="info-card">
+          <h3>Overall Grade</h3>
+          <p style="font-size:36px;" id="overallGradeDisplay">—</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Your Results</h2>
+        <div id="resultsTable"></div>
+        <p style="margin-top:15px;font-size:16px;">
+          <strong>Total:</strong> <span id="totalScore"></span> | 
+          <strong>Percentage:</strong> <span id="percentage"></span>
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>Upcoming Exams</h2>
+        <ul style="font-size:15px;line-height:1.8;">
+          <li>CA Test - Week of January 13, 2026</li>
+          <li>Mock WAEC/NECO - February 2026</li>
+          <li>End of Term Exams - March 2026</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>School Student Population</h2>
+        <canvas id="populationChart"></canvas>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    © 2026 Dan and Dav College — All rights reserved
+  </footer>
+
+  <script>
+    const juniorSubjects = [
+      "English Language","Mathematics","Agric. Science","Business Studies",
+      "C.R.K / I.R.K","French Language","Creative Art","Basic Tech.",
+      "Basic Science","Social Studies","Home Economics","P.H.E",
+      "Yoruba Language","Computer Studies","Civic Education","Music",
+      "Security Education"
+    ];
+
+    const seniorSubjects = {
+      Science: ["Mathematics","English Language","Biology","Chemistry","Physics","Further Mathematics","Agricultural Science","Civic Education","Economics","Data Processing","Technical Drawing","Geography","Food and Nutrition","Marketing"],
+      Arts: ["Mathematics","English Language","Yoruba","C.R.S","Literature-In-English","Government","Agricultural Science","Civic Education","Economics","Marketing","Food and Nutrition"],
+      Commercial: ["Mathematics","English Language","Yoruba","Account","Commerce","Government","Agricultural Science","Civic Education","Economics","Marketing","Food and Nutrition"]
+    };
+
+    function getGrade(percent) {
+      if (percent >= 80) return {grade: "A", color: "grade-a"};
+      if (percent >= 70) return {grade: "B", color: "grade-b"};
+      if (percent >= 60) return {grade: "C", color: "grade-c"};
+      if (percent >= 50) return {grade: "D", color: "grade-d"};
+      if (percent >= 40) return {grade: "E", color: "grade-e"};
+      return {grade: "F", color: "grade-f"};
+    }
+
+    // Prevent form from reloading the page
+    document.getElementById('studentLoginForm').addEventListener('submit', function(e) {
+      e.preventDefault(); // This stops the page from reloading
+
+      const students = JSON.parse(localStorage.getItem('students')) || [];
+      const cls = document.getElementById('student_class').value.trim();
+      const name = document.getElementById('student_name').value.trim();
+      const gmail = document.getElementById('student_gmail').value.trim();
+      const pwd = document.getElementById('student_password').value.trim();
+      const serial = document.getElementById('student_serial').value.trim();
+
+      // Debug info on screen
+      document.getElementById('debugInfo').innerHTML = `
+        <p><strong>Debug Info:</strong></p>
+        <p>Class entered: "${cls}"</p>
+        <p>Name entered: "${name}"</p>
+        <p>Gmail entered: "${gmail}"</p>
+        <p>Password entered: (hidden)</p>
+        <p>Serial entered: "${serial}"</p>
+        <p>Total students in storage: ${students.length}</p>
+      `;
+
+      // Find student (very forgiving name match)
+      const student = students.find(s => 
+        s.class.trim() === cls &&
+        s.name.trim().toLowerCase() === name.toLowerCase() &&
+        s.gmail.trim() === gmail &&
+        s.password.trim() === pwd &&
+        s.serial.trim() === serial
+      );
+
+      if (!student) {
+        document.getElementById('debugInfo').innerHTML += '<p style="color:red;">No match found. Check fields or re-add student in admin.</p>';
+        return;
+      }
+
+      // Success
+      document.getElementById('debugInfo').innerHTML += '<p style="color:green;">Login SUCCESS! Loading dashboard...</p>';
+
+      student.loggedIn = true;
+      localStorage.setItem('students', JSON.stringify(students));
+
+      document.getElementById('loginSection').classList.add('hidden');
+      document.getElementById('studentDashboard').classList.remove('hidden');
+
+      document.getElementById('studentName').textContent = student.name;
+      document.getElementById('studentClass').textContent = student.class;
+      document.getElementById('studentSerial').textContent = student.serial;
+
+      let subjectsList = student.class.startsWith('JSS') ? juniorSubjects : seniorSubjects[student.department || "Science"];
+
+      let table = '<table><thead><tr><th>Subject</th><th>Score</th><th>Grade</th></tr></thead><tbody>';
+      let total = 0;
+      let count = 0;
+
+      subjectsList.forEach(sub => {
+        const score = student.results?.[sub] || 0;
+        const grade = getGrade(score);
+        table += `<tr><td>\( {sub}</td><td> \){score}/100</td><td class="\( {grade.color}"><strong> \){grade.grade}</strong></td></tr>`;
+        total += score;
+        count++;
+      });
+      table += '</tbody></table>';
+      document.getElementById('resultsTable').innerHTML = table;
+
+      const avg = count ? (total / count).toFixed(2) : 0;
+      const overall = getGrade(avg);
+      document.getElementById('totalScore').textContent = `\( {total}/ \){count*100}`;
+      document.getElementById('percentage').textContent = `${avg}%`;
+      document.getElementById('overallGradeDisplay').innerHTML = `<span class="\( {overall.color}"><strong> \){overall.grade}</strong></span>`;
+
+      const classes = ['JSS1 Gold','JSS1 Diamond','JSS2 Gold','JSS2 Diamond','JSS3 Gold','JSS3 Diamond','SS1','SS2','SS3'];
+      const data = classes.map(c => students.filter(s => s.class === c).length);
+      new Chart(document.getElementById('populationChart'), {
+        type: 'bar',
+        data: {
+          labels: classes,
+          datasets: [{
+            label: 'Number of Students',
+            data: data,
+            backgroundColor: 'rgba(126, 200, 255, 0.7)',
+            borderColor: var(--royal),
+            borderWidth: 1
+          }]
+        },
+        options: {
+          scales: { y: { beginAtZero: true } },
+          plugins: { legend: { display: false } }
+        }
+      });
+    });
+
+    // Auto-login on refresh
+    const students = JSON.parse(localStorage.getItem('students')) || [];
+    const loggedInStudent = students.find(s => s.loggedIn === true);
+    if (loggedInStudent) {
+      document.getElementById('loginSection').classList.add('hidden');
+      document.getElementById('studentDashboard').classList.remove('hidden');
+
+      document.getElementById('studentName').textContent = loggedInStudent.name;
+      document.getElementById('studentClass').textContent = loggedInStudent.class;
+      document.getElementById('studentSerial').textContent = loggedInStudent.serial;
+
+      const isJunior = loggedInStudent.class.startsWith('JSS');
+      const subjectsList = isJunior ? juniorSubjects : seniorSubjects[loggedInStudent.department || "Science"];
+
+      let table = '<table><thead><tr><th>Subject</th><th>Score</th><th>Grade</th></tr></thead><tbody>';
+      let total = 0;
+      let count = 0;
+
+      subjectsList.forEach(sub => {
+        const score = loggedInStudent.results?.[sub] || 0;
+        const grade = getGrade(score);
+        table += `<tr><td>\( {sub}</td><td> \){score}/100</td><td class="\( {grade.color}"><strong> \){grade.grade}</strong></td></tr>`;
+        total += score;
+        count++;
+      });
+      table += '</tbody></table>';
+      document.getElementById('resultsTable').innerHTML = table;
+
+      const avg = count ? (total / count).toFixed(2) : 0;
+      const overall = getGrade(avg);
+      document.getElementById('totalScore').textContent = `\( {total}/ \){count*100}`;
+      document.getElementById('percentage').textContent = `${avg}%`;
+      document.getElementById('overallGradeDisplay').innerHTML = `<span class="\( {overall.color}"><strong> \){overall.grade}</strong></span>`;
+
+      const classes = ['JSS1 Gold','JSS1 Diamond','JSS2 Gold','JSS2 Diamond','JSS3 Gold','JSS3 Diamond','SS1','SS2','SS3'];
+      const data = classes.map(c => students.filter(s => s.class === c).length);
+      new Chart(document.getElementById('populationChart'), {
+        type: 'bar',
+        data: {
+          labels: classes,
+          datasets: [{
+            label: 'Number of Students',
+            data: data,
+            backgroundColor: 'rgba(126, 200, 255, 0.7)',
+            borderColor: var(--royal),
+            borderWidth: 1
+          }]
+        },
+        options: {
+          scales: { y: { beginAtZero: true } },
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+
+    // Logout
+    document.getElementById('logoutBtn').addEventListener('click', function(e) {
+      e.preventDefault();
+      const students = JSON.parse(localStorage.getItem('students')) || [];
+      const current = students.find(s => s.loggedIn);
+      if (current) current.loggedIn = false;
+      localStorage.setItem('students', JSON.stringify(students));
+      document.getElementById('loginSection').classList.remove('hidden');
+      document.getElementById('studentDashboard').classList.add('hidden');
+      alert('Logged out successfully');
+    });
+
+    // Password toggle
+    document.querySelectorAll('.toggle-password').forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        const input = toggle.previousElementSibling;
+        input.type = input.type === 'password' ? 'text' : 'password';
+        toggle.textContent = input.type === 'text' ? '🙈' : '👀';
+      });
+    });
+  </script>
+</body>
+</html>

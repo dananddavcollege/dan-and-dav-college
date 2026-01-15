@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Dan and Dav College - Teacher Dashboard</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{
+      --royal:#0b3d91;
+      --sky:#7ec8ff;
+      --white:#ffffff;
+      --silver:#cfcfcf;
+      --text:#1a1a1a;
+      --muted:#555;
+      --green:#28a745;
+      --yellow:#ffc107;
+      --red:#dc3545;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:"Segoe UI",Roboto,Arial,sans-serif;
+      background:linear-gradient(180deg,#f8fbff 0%,#ffffff 100%);
+      color:var(--text);
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+    }
+    header{
+      background:var(--royal);
+      color:var(--white);
+      text-align:center;
+      padding:30px 16px;
+    }
+    header img{height:150px;margin-bottom:10px;}
+    header h1{font-size:32px;margin:10px 0;}
+    header p{opacity:0.95;}
+    nav{
+      background:var(--white);
+      border-bottom:2px solid var(--silver);
+      padding:12px;
+      text-align:center;
+    }
+    nav a{
+      color:var(--royal);
+      text-decoration:none;
+      font-weight:700;
+      margin:0 15px;
+    }
+    main{
+      flex:1;
+      max-width:1100px;
+      margin:30px auto;
+      padding:0 20px;
+      width:100%;
+    }
+    .card{
+      background:var(--white);
+      border-radius:12px;
+      padding:25px;
+      margin-bottom:30px;
+      box-shadow:0 8px 24px rgba(12,40,90,0.1);
+      border:1px solid var(--silver);
+    }
+    h2{color:var(--royal);margin-bottom:20px;}
+    form label{display:block;margin:15px 0 5px;font-weight:600;}
+    input, select{
+      width:100%;
+      padding:12px;
+      border:1px solid var(--silver);
+      border-radius:8px;
+      font-size:16px;
+    }
+    .password-container{position:relative;}
+    .toggle-password{
+      position:absolute;
+      right:12px;
+      top:50%;
+      transform:translateY(-50%);
+      cursor:pointer;
+      color:var(--royal);
+      font-size:20px;
+    }
+    .btn{
+      background:var(--sky);
+      color:#01203a;
+      font-weight:700;
+      padding:14px;
+      border:none;
+      border-radius:8px;
+      width:100%;
+      font-size:18px;
+      cursor:pointer;
+      margin-top:20px;
+    }
+    .btn:hover{background:#5eb8ff;}
+    table{width:100%;border-collapse:collapse;margin-top:15px;}
+    th,td{border:1px solid var(--silver);padding:12px;text-align:left;}
+    th{background:var(--sky);color:#01203a;}
+    .grade-a{color:var(--green);}
+    .grade-b{color:var(--green);}
+    .grade-c{color:var(--green);}
+    .grade-d{color:var(--yellow);}
+    .grade-e{color:var(--red);}
+    .grade-f{color:var(--red);}
+    .subject-input{margin-bottom:10px;}
+    .subject-input input{width:calc(100% - 150px);display:inline-block;}
+    .subject-input label{width:140px;display:inline-block;font-weight:normal;}
+    .attendance-item{
+      display:flex;
+      align-items:center;
+      margin:10px 0;
+    }
+    .attendance-item input[type="checkbox"]{
+      width:auto;
+      margin-right:10px;
+      transform:scale(1.5);
+    }
+    .logout{
+      display:inline-block;
+      background:var(--red);
+      color:white;
+      padding:10px 20px;
+      border-radius:8px;
+      text-decoration:none;
+      font-weight:700;
+      margin-top:20px;
+    }
+    .hidden{display:none;}
+    footer{
+      background:var(--royal);
+      color:var(--white);
+      text-align:center;
+      padding:16px;
+      font-size:14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="https://i.imgur.com/kMYKSqw.png" alt="Logo">
+    <h1>Dan and Dav College</h1>
+    <p>Teacher Portal</p>
+  </header>
+
+  <nav>
+    <a href="portal.html">← Back to Portal</a>
+  </nav>
+
+  <main>
+    <!-- Login Form -->
+    <div id="loginSection" class="card">
+      <h2>Teacher Login</h2>
+      <p>Enter your credentials to access your class dashboard</p>
+      <form id="teacherLoginForm">
+        <label for="teacher_username">Username</label>
+        <input type="text" id="teacher_username" required>
+
+        <label for="teacher_password">Password</label>
+        <div class="password-container">
+          <input type="password" id="teacher_password" required>
+          <span class="toggle-password">👀</span>
+        </div>
+
+        <button type="submit" class="btn">Login</button>
+      </form>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="teacherDashboard" class="hidden">
+      <div class="card">
+        <h2>Welcome, <span id="teacherName"></span>!</h2>
+        <p>Assigned Class: <strong><span id="teacherClass"></span></strong></p>
+        <a href="#" id="logoutBtn" class="logout">Logout</a>
+      </div>
+
+      <div class="card">
+        <h2>Your Class Students</h2>
+        <table id="studentsTable">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Serial</th>
+              <th>Avg %</th>
+              <th>Grade</th>
+              <th>Attendance %</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>Mark Today's Attendance</h2>
+        <p><strong>Date:</strong> <span id="todayDate"></span></p>
+        <form id="attendanceForm">
+          <div id="attendanceList"></div>
+          <button type="submit" class="btn">Save Attendance</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Update Student Results</h2>
+        <p style="color:var(--muted);">
+          Update results for students in your assigned class only.
+        </p>
+        <form id="resultUpdateForm">
+          <label for="updateStudentSelect">Select Student</label>
+          <select id="updateStudentSelect" required>
+            <option value="">-- Choose Student --</option>
+          </select>
+
+          <div id="resultInputs" style="margin-top:25px;"></div>
+
+          <button type="submit" class="btn">Save / Update Results</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 Dan and Dav College — All rights reserved
+  </footer>
+
+  <script>
+    // Junior subjects
+    const juniorSubjects = [
+      "English Language","Mathematics","Agric. Science","Business Studies",
+      "C.R.K / I.R.K","French Language","Creative Art","Basic Tech.",
+      "Basic Science","Social Studies","Home Economics","P.H.E",
+      "Yoruba Language","Computer Studies","Civic Education","Music",
+      "Security Education"
+    ];
+
+    // Senior subjects
+    const seniorSubjects = {
+      Science: ["Mathematics","English Language","Biology","Chemistry","Physics","Further Mathematics","Agricultural Science","Civic Education","Economics","Data Processing","Technical Drawing","Geography","Food and Nutrition","Marketing"],
+      Arts: ["Mathematics","English Language","Yoruba","C.R.S","Literature-In-English","Government","Agricultural Science","Civic Education","Economics","Marketing","Food and Nutrition"],
+      Commercial: ["Mathematics","English Language","Yoruba","Account","Commerce","Government","Agricultural Science","Civic Education","Economics","Marketing","Food and Nutrition"]
+    };
+
+    function getGrade(percent) {
+      if (percent >= 80) return {grade: "A", color: "grade-a"};
+      if (percent >= 70) return {grade: "B", color: "grade-b"};
+      if (percent >= 60) return {grade: "C", color: "grade-c"};
+      if (percent >= 50) return {grade: "D", color: "grade-d"};
+      if (percent >= 40) return {grade: "E", color: "grade-e"};
+      return {grade: "F", color: "grade-f"};
+    }
+
+    function calculateAverage(student) {
+      if (!student.results) return 0;
+      const scores = Object.values(student.results);
+      return scores.length ? (scores.reduce((a,b)=>a+b,0)/scores.length).toFixed(1) : 0;
+    }
+
+    function calculateAttendancePercent(student) {
+      if (!student.attendance) return "N/A";
+      const total = Object.keys(student.attendance).length;
+      const present = Object.values(student.attendance).filter(v=>v).length;
+      return total ? Math.round((present/total)*100)+"%" : "N/A";
+    }
+
+    // Login
+    document.getElementById('teacherLoginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const teachers = JSON.parse(localStorage.getItem('teachers')) || [];
+      const username = document.getElementById('teacher_username').value.trim();
+      const password = document.getElementById('teacher_password').value;
+
+      const teacher = teachers.find(t => t.username === username && t.password === password);
+      if (!teacher) return alert('Invalid credentials');
+
+      teacher.loggedIn = true;
+      localStorage.setItem('teachers', JSON.stringify(teachers));
+
+      document.getElementById('loginSection').classList.add('hidden');
+      document.getElementById('teacherDashboard').classList.remove('hidden');
+
+      document.getElementById('teacherName').textContent = teacher.username;
+      document.getElementById('teacherClass').textContent = teacher.class;
+      document.getElementById('todayDate').textContent = new Date().toLocaleDateString();
+
+      loadClassStudents(teacher.class);
+      populateStudentSelect(teacher.class);
+      populateUpdateStudentSelect(teacher.class);
+      loadAttendanceForm(teacher.class);
+    });
+
+    function loadClassStudents(cls) {
+      const students = JSON.parse(localStorage.getItem('students')) || [];
+      const classStudents = students.filter(s => s.class === cls);
+      const tbody = document.querySelector('#studentsTable tbody');
+      tbody.innerHTML = '';
+      classStudents.forEach(s => {
+        const avg = calculateAverage(s);
+        const grade = getGrade(avg);
+        const att = calculateAttendancePercent(s);
+        tbody.innerHTML += `
+          <tr>
+            <td>${s.name}</td>
+            <td>${s.serial}</td>
+            <td>${avg}%</td>
+            <td class="\( {grade.color}"><strong> \){grade.grade}</strong></td>
+            <td>${att}</td>
+          </tr>
+        `;
+      });
+    }
+
+    function populateStudentSelect(cls) {
+      const students = JSON.parse(localStorage.getItem('students')) || [];
+      const select = document.getElementById('studentSelect');
+      select.innerHTML = '<option value="">-- Choose Student --</option>';
+      students.filter(s => s.class === cls).forEach(s => {
+        select.innerHTML += `<option value="\( {s.serial}"> \){s.name}</option>`;
+      });
+    }
+
+    function populateUpdateStudentSelect(cls) {
+      const students = JSON.parse(localStorage.getItem('students')) || [];
+      const select = document.getElementById('updateStudentSelect');
+      select.innerHTML = '<option value="">-- Choose Student --</option>';
+      students.filter(s => s.class === cls).forEach(s => {
+        select.innerHTML += `<option value="\( {s.serial}"> \){s.name} (${s.serial})</option>`;
+      });
+    }
+
+    // Result update form
+    document.getElementById('updateStudentSelect').addEventListener('change', function() {
+      const serial = this.value;
+      if (!serial) return document.getElementById('resultInputs').innerHTML = '';
+
+      const students = JSON.parse(localStorage.getItem('students')) || [];
+      const student = students.find(s => s.serial === serial);
+
+      let subjects = student.class.startsWith('JSS') ? juniorSubjects : seniorSubjects[student.department || "Science"];
+
+      let html = '<h4>Update Scores (out of 100)</h4>';
+      subjects.forEach(sub => {
+        const val = student.results?.[sub] || '';
+        html += `
+          <div class="subject-input">
+            <label>${sub}</label>
+            <input type="number" min="0" max="100" value="\( {val}" data-subject=" \){sub}">
+          </div>
+        `;
+      });
+      document.getElementById('resultInputs').innerHTML = html;
+    });
+
+    document.getElementById('resultUpdateForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const serial = document.getElementById('updateStudentSelect').value;
+      if (!serial) return alert('Select a student');
+
+      const inputs = document.querySelectorAll('#resultInputs input');
+      const students = JSON.parse(localStorage.getItem('students')) || [];
+      const idx = students.findIndex(s => s.serial === serial);
+      if (idx === -1) return;
+
+      // Security: only allow update if in teacher's class
+      const teachers = JSON.parse(localStorage.getItem('teachers')) || [];
+      const logged = teachers.find(t => t.loggedIn);
+      if (!logged || students[idx].class !== logged.class) {
+        return alert('You can only update your own class students.');
+      }
+
+      students[idx].results = students[idx].results || {};
+      inputs.forEach(inp => {
+        const score = parseInt(inp.value) || 0;
+        if (score >= 0 && score <= 100) students[idx].results[inp.dataset.subject] = score;
+      });
+
+      localStorage.setItem('students', JSON.stringify(students));
+      alert('Results updated!');
+      loadClassStudents(document.getElementById('teacherClass').textContent);
+    });
+
+    // Attendance (unchanged)
+    function loadAttendanceForm(cls) {
+      const students = JSON.parse(localStorage.getItem('students')) || [];
+      const container = document.getElementById('attendanceList');
+      container.innerHTML = '';
+      const today = new Date().toISOString().split('T')[0];
+      students.filter(s => s.class === cls).forEach(s => {
+        const checked = s.attendance?.[today] ?? true;
+        container.innerHTML += `
+          <div class="attendance-item">
+            <input type="checkbox" id="att_\( {s.serial}" \){checked ? 'checked' : ''}>
+            <label for="att_\( {s.serial}"> \){s.name} (${s.serial})</label>
+          </div>
+        `;
+      });
+    }
+
+    document.getElementById('attendanceForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const students = JSON.parse(localStorage.getItem('students')) || [];
+      const today = new Date().toISOString().split('T')[0];
+      document.querySelectorAll('#attendanceList input').forEach(chk => {
+        const serial = chk.id.split('_')[1];
+        const s = students.find(s => s.serial === serial);
+        if (s) {
+          s.attendance = s.attendance || {};
+          s.attendance[today] = chk.checked;
+        }
+      });
+      localStorage.setItem('students', JSON.stringify(students));
+      alert('Attendance saved!');
+      loadClassStudents(document.getElementById('teacherClass').textContent);
+    });
+
+    // Logout
+    document.getElementById('logoutBtn').addEventListener('click', function(e) {
+      e.preventDefault();
+      const teachers = JSON.parse(localStorage.getItem('teachers')) || [];
+      const logged = teachers.find(t => t.loggedIn);
+      if (logged) logged.loggedIn = false;
+      localStorage.setItem('teachers', JSON.stringify(teachers));
+      document.getElementById('loginSection').classList.remove('hidden');
+      document.getElementById('teacherDashboard').classList.add('hidden');
+    });
+
+    // Password toggle
+    document.querySelectorAll('.toggle-password').forEach(t => {
+      t.addEventListener('click', () => {
+        const inp = t.previousElementSibling;
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+        t.textContent = inp.type === 'text' ? '🙈' : '👀';
+      });
+    });
+
+    // Auto-login
+    const teachers = JSON.parse(localStorage.getItem('teachers')) || [];
+    const logged = teachers.find(t => t.loggedIn);
+    if (logged) {
+      document.getElementById('loginSection').classList.add('hidden');
+      document.getElementById('teacherDashboard').classList.remove('hidden');
+      document.getElementById('teacherName').textContent = logged.username;
+      document.getElementById('teacherClass').textContent = logged.class;
+      document.getElementById('todayDate').textContent = new Date().toLocaleDateString();
+      loadClassStudents(logged.class);
+      populateStudentSelect(logged.class);
+      populateUpdateStudentSelect(logged.class);
+      loadAttendanceForm(logged.class);
+    }
+  </script>
+</body>
+</html>
